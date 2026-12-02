@@ -314,7 +314,7 @@ const translations = new Map(Object.entries({
   "Next project": "المشروع التالي"
 }));
 
-const projectArabic = {
+export const projectArabic = {
   "restaurant": { name: "المطعم", category: "ضيافة", location: "المملكة العربية السعودية", scope: "التصميم الداخلي", description: "بيئة ضيافة يغمرها الضوء، تتشكل عبر منحنيات ناعمة ونباتات متدرجة وجلسات حميمة تصنع اتصالاً هادئاً مع الطبيعة." },
   "alwaha-villa": { name: "فيلا الواحة", category: "سكني", location: "الرياض", scope: "عمارة · تصميم داخلي", description: "مسكن خاص معاصر تحدده خطوط معمارية قوية وخضرة متكاملة وأفنية مدروسة ولوحة مواد هادئة." },
   "saptco-hub": { name: "مركز سابتكو", category: "تجاري", location: "الرياض", scope: "التصميم الداخلي", description: "مركز مرن للموظفين يوازن بين العمل والاجتماع والاسترخاء عبر أعمال خشبية دافئة ومساحات خضراء ومناطق اجتماعية متتابعة." },

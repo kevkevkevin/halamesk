@@ -99,7 +99,7 @@
   white-space: nowrap;
 }
 
-.service-showcase { position: relative; height: 520svh; color: #fff; background: #181817; }
+.service-showcase { position: relative; height: calc((var(--service-count, 5) * 100svh) + 20svh); color: #fff; background: #181817; }
 .service-showcase__sticky { position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; }
 .service-showcase__chrome {
   position: absolute;

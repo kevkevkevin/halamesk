@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171918" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Halamesk CMS</title>
+  </head>
+  <body>
+    <section class="auth-gate" id="auth-gate">
+      <div class="auth-gate__brand">
+        <img src="/assets/halamesk-logo-white.png" alt="Halamesk" />
+        <span>Content Studio</span>
+      </div>
+      <div class="auth-gate__panel">
+        <p class="eyebrow">Halamesk administration</p>
+        <h1>Everything on the website, in one calm workspace.</h1>
+        <p class="auth-gate__copy">Sign in to edit pages, services, projects, images and contact details.</p>
+        <div id="auth-mount" class="auth-mount">
+          <div class="cms-loader"><span></span><p>Preparing your workspace…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="admin-shell" id="admin-shell" hidden>
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="/" target="_blank" rel="noreferrer">
+          <img src="/assets/halamesk-logo-white.png" alt="Halamesk" />
+          <span>Content Studio</span>
+        </a>
+        <nav class="admin-nav" aria-label="CMS sections">
+          <button type="button" data-view="overview" class="is-active"><i>01</i><span>Overview</span></button>
+          <button type="button" data-view="pages"><i>02</i><span>Pages</span></button>
+          <button type="button" data-view="services"><i>03</i><span>Services</span></button>
+          <button type="button" data-view="projects"><i>04</i><span>Projects</span></button>
+          <button type="button" data-view="media"><i>05</i><span>Media</span></button>
+          <button type="button" data-view="settings"><i>06</i><span>Settings</span></button>
+        </nav>
+        <div class="admin-sidebar__footer">
+          <span class="system-status"><i></i><b id="system-status">Ready</b></span>
+          <button type="button" id="sign-out">Sign out</button>
+        </div>
+      </aside>
+
+      <div class="admin-workspace">
+        <header class="admin-topbar">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation"><span></span><span></span></button>
+          <div>
+            <p id="view-kicker">Halamesk CMS</p>
+            <h1 id="view-title">Overview</h1>
+          </div>
+          <div class="admin-topbar__actions">
+            <a href="/" target="_blank" rel="noreferrer">View website</a>
+            <button type="button" class="publish-button" id="publish-button"><span>Publish changes</span><i></i></button>
+            <div id="user-button" class="user-button"></div>
+          </div>
+        </header>
+
+        <main class="admin-main" id="admin-view" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <input id="global-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,video/mp4,video/webm" hidden />
+    <div class="upload-progress" id="upload-progress" hidden><span></span><p>Uploading <b>0%</b></p></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>

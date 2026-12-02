@@ -1,9 +1,12 @@
 import "./style.css";
 import "./services.css";
 import "./i18n.js";
+import { hydrateCms } from "./cms-runtime.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+
+await hydrateCms("services");
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -180,6 +183,7 @@ function setupServiceShowcase() {
   match.add("(min-width: 801px)", () => {
     const chapters = gsap.utils.toArray(".service-chapter");
     const status = document.querySelector(".service-showcase__status");
+    if (!chapters.length) return undefined;
     let activeIndex = 0;
 
     gsap.set(chapters, { autoAlpha: 0 });
@@ -197,7 +201,7 @@ function setupServiceShowcase() {
       gsap.fromTo(next.querySelector(".service-chapter__media img"), { scale: 1.16 }, { scale: 1.08, duration: 1.25, ease: "power3.out", overwrite: true });
       gsap.fromTo(next.querySelectorAll(".service-chapter__copy > *"), { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .78, stagger: .055, ease: "power3.out", overwrite: true });
       activeIndex = nextIndex;
-      status.textContent = `${String(nextIndex + 1).padStart(2, "0")} — 05`;
+      status.textContent = `${String(nextIndex + 1).padStart(2, "0")} — ${String(chapters.length).padStart(2, "0")}`;
     };
 
     const trigger = ScrollTrigger.create({

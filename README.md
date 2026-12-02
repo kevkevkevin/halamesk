@@ -25,3 +25,26 @@ npm run build
 - Reduced-motion support
 
 All project imagery, company copy, brand colors, and contact details are derived from the client-provided documents.
+
+## Content Studio
+
+The client CMS is available at `/admin.html`. It manages bilingual page copy,
+services, projects, project galleries, reusable media, contact information,
+social links and homepage SEO without changing the animation code.
+
+The CMS uses Clerk for authentication, Vercel Functions for its API and a
+public Vercel Blob store for published JSON and website media. The public site
+falls back to the content bundled in `src/cms-seed.js` until the integrations
+are connected and the first CMS publication is made.
+
+Required Vercel configuration:
+
+1. Add the Clerk Marketplace integration and disable public sign-up after the
+   client administrator is invited.
+2. Add a public Vercel Blob store to the project.
+3. Add `VITE_CLERK_PUBLISHABLE_KEY`, `CLERK_PUBLISHABLE_KEY`,
+   `CLERK_SECRET_KEY`, and optionally `CMS_ADMIN_USER_IDS`.
+4. Redeploy, visit `/admin.html`, sign in, review the seeded content and choose
+   **Publish changes** once to initialize the live content document.
+
+See `.env.example` for the full variable list.

@@ -1,10 +1,13 @@
 import "./style.css";
 import "./project.css";
 import { isArabic, localizeProject, withLanguage } from "./i18n.js";
+import { cmsValue, hydrateCms } from "./cms-runtime.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { galleryImage, getProject, projects } from "./project-data.js";
+
+const cms = await hydrateCms("project");
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,12 +18,41 @@ const motionPreview = localPreview || searchParams.has("motion-preview");
 const allowsMotion = !prefersReducedMotion || motionPreview;
 if (motionPreview) document.documentElement.classList.add("motion-preview");
 
-const sourceProject = getProject(searchParams.get("project"));
-const projectIndex = projects.findIndex((item) => item.slug === sourceProject.slug);
-const sourceNextProject = projects[(projectIndex + 1) % projects.length];
-const project = localizeProject(sourceProject);
-const nextProject = localizeProject(sourceNextProject);
-const heroImage = galleryImage(sourceProject.slug, 1);
+const publishedCmsProjects = (cms?.projects || []).filter((item) => item.status !== "draft").sort((a, b) => a.order - b.order);
+const projectSource = publishedCmsProjects.length ? publishedCmsProjects : projects;
+const requestedSlug = searchParams.get("project");
+const sourceProject = projectSource.find((item) => item.slug === requestedSlug) || (publishedCmsProjects.length ? projectSource[0] : getProject(requestedSlug));
+const projectIndex = projectSource.findIndex((item) => item.slug === sourceProject.slug);
+const sourceNextProject = projectSource[(projectIndex + 1) % projectSource.length];
+
+function localizeCmsProject(source) {
+  if (typeof source.name === "object") {
+    return {
+      ...source,
+      name: cmsValue(source.name),
+      category: cmsValue(source.category),
+      location: cmsValue(source.location),
+      scope: cmsValue(source.scope),
+      description: cmsValue(source.description),
+      galleryCount: source.gallery?.length || 0,
+    };
+  }
+  return localizeProject(source);
+}
+
+function sourceGallery(source) {
+  if (source.gallery?.length) return source.gallery;
+  return Array.from({ length: source.galleryCount }, (_, index) => ({
+    url: galleryImage(source.slug, index + 1),
+    alt: `${source.name} — selected view ${String(index + 1).padStart(2, "0")}`,
+  }));
+}
+
+const project = localizeCmsProject(sourceProject);
+const nextProject = localizeCmsProject(sourceNextProject);
+const projectImages = sourceGallery(sourceProject);
+const nextProjectImages = sourceGallery(sourceNextProject);
+const heroImage = sourceProject.cover || projectImages[0]?.url || "";
 
 document.title = `${project.name} — ${isArabic ? "هالامسك" : "Halamesk"}`;
 document.querySelector('meta[name="description"]').content = project.description;
@@ -44,14 +76,14 @@ const gallery = document.querySelector("[data-project-gallery]");
 const galleryLayouts = ["wide", "portrait", "offset", "large", "portrait", "wide"];
 for (let index = 1; index <= project.galleryCount; index += 1) {
   const figure = document.createElement("figure");
-  figure.className = `detail-gallery__item detail-gallery__item--${galleryLayouts[index - 1]}`;
+  figure.className = `detail-gallery__item detail-gallery__item--${galleryLayouts[(index - 1) % galleryLayouts.length]}`;
   figure.dataset.cursor = isArabic ? "عرض" : "View";
 
   const media = document.createElement("div");
   media.className = "detail-gallery__media";
   const image = document.createElement("img");
-  image.src = galleryImage(sourceProject.slug, index);
-  image.alt = isArabic ? `${project.name} — لقطة مختارة ${String(index).padStart(2, "0")}` : `${project.name} — selected view ${String(index).padStart(2, "0")}`;
+  image.src = projectImages[index - 1]?.url || heroImage;
+  image.alt = cmsValue(projectImages[index - 1]?.alt) || (isArabic ? `${project.name} — لقطة مختارة ${String(index).padStart(2, "0")}` : `${project.name} — selected view ${String(index).padStart(2, "0")}`);
   image.loading = index === 1 ? "eager" : "lazy";
   image.decoding = "async";
   media.append(image);
@@ -67,7 +99,7 @@ nextLink.href = withLanguage(`/project.html?project=${sourceNextProject.slug}`);
 document.querySelector("[data-next-name]").textContent = nextProject.name;
 document.querySelector("[data-next-meta]").textContent = `${nextProject.category} · ${nextProject.location}`;
 const nextImage = document.querySelector("[data-next-image]");
-nextImage.src = galleryImage(sourceNextProject.slug, 1);
+nextImage.src = sourceNextProject.cover || nextProjectImages[0]?.url || "";
 nextImage.alt = `${nextProject.name} by Halamesk`;
 
 const lenis = new Lenis({

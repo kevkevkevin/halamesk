@@ -10,6 +10,7 @@ export default defineConfig({
         services: resolve(process.cwd(), "services.html"),
         projects: resolve(process.cwd(), "projects.html"),
         project: resolve(process.cwd(), "project.html"),
+        admin: resolve(process.cwd(), "admin.html"),
       },
     },
   },

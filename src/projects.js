@@ -1,10 +1,13 @@
 import "./style.css";
 import "./projects.css";
 import { isArabic, withLanguage } from "./i18n.js";
+import { hydrateCms } from "./cms-runtime.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
 import Lenis from "lenis";
+
+await hydrateCms("projects");
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 

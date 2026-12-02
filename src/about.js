@@ -1,9 +1,12 @@
 import "./style.css";
 import "./about.css";
 import "./i18n.js";
+import { hydrateCms } from "./cms-runtime.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+
+await hydrateCms("about");
 
 gsap.registerPlugin(ScrollTrigger);
 
