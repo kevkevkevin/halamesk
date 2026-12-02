@@ -1,7 +1,7 @@
 import { handleUpload } from "@vercel/blob/client";
 import { cmsErrorResponse, requireCmsAdmin } from "../_cms-auth.js";
 
-export default async function handler(request) {
+async function handler(request) {
   if (request.method !== "POST") {
     return Response.json({ error: "Method not allowed." }, { status: 405, headers: { Allow: "POST" } });
   }
@@ -26,6 +26,16 @@ export default async function handler(request) {
     });
     return Response.json(response);
   } catch (error) {
+    console.error("CMS upload request failed.", {
+      method: request.method,
+      status: error?.status,
+      code: error?.code,
+      message: error?.message,
+    });
     return cmsErrorResponse(error);
   }
+}
+
+export async function POST(request) {
+  return handler(request);
 }

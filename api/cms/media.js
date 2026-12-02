@@ -3,7 +3,7 @@ import { CmsHttpError, cmsErrorResponse, requireCmsAdmin } from "../_cms-auth.js
 
 const MEDIA_PREFIX = "cms/media/";
 
-export default async function handler(request) {
+async function handler(request) {
   try {
     await requireCmsAdmin(request);
 
@@ -32,6 +32,20 @@ export default async function handler(request) {
 
     return Response.json({ error: "Method not allowed." }, { status: 405, headers: { Allow: "GET, DELETE" } });
   } catch (error) {
+    console.error("CMS media request failed.", {
+      method: request.method,
+      status: error?.status,
+      code: error?.code,
+      message: error?.message,
+    });
     return cmsErrorResponse(error);
   }
+}
+
+export async function GET(request) {
+  return handler(request);
+}
+
+export async function DELETE(request) {
+  return handler(request);
 }

@@ -25,7 +25,7 @@ function validateContent(content) {
   }
 }
 
-export default async function handler(request) {
+async function handler(request) {
   try {
     if (request.method === "GET") {
       const record = await readContent();
@@ -77,9 +77,23 @@ export default async function handler(request) {
       headers: { ETag: result.etag, "Cache-Control": "no-store" },
     });
   } catch (error) {
+    console.error("CMS content request failed.", {
+      method: request.method,
+      status: error?.status,
+      code: error?.code,
+      message: error?.message,
+    });
     if (error instanceof BlobPreconditionFailedError) {
       return Response.json({ error: "The site was updated in another session. Reload before publishing again.", code: "CMS_EDIT_CONFLICT" }, { status: 409 });
     }
     return cmsErrorResponse(error);
   }
+}
+
+export async function GET(request) {
+  return handler(request);
+}
+
+export async function PUT(request) {
+  return handler(request);
 }
