@@ -42,8 +42,10 @@ Required Vercel configuration:
 1. Add the Clerk Marketplace integration and disable public sign-up after the
    client administrator is invited.
 2. Add a public Vercel Blob store to the project.
-3. Add `VITE_CLERK_PUBLISHABLE_KEY`, `CLERK_PUBLISHABLE_KEY`,
-   `CLERK_SECRET_KEY`, and optionally `CMS_ADMIN_USER_IDS`.
+3. Clerk through Vercel automatically adds
+   `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`. For a manual
+   Clerk setup, `VITE_CLERK_PUBLISHABLE_KEY` remains supported. Optionally add
+   `CMS_ADMIN_USER_IDS` to restrict publishing to selected Clerk users.
 4. Redeploy, visit `/admin.html`, sign in, review the seeded content and choose
    **Publish changes** once to initialize the live content document.
 

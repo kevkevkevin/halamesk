@@ -182,9 +182,10 @@ function showSetup(errorMessage) {
 }
 
 async function initializeAuth() {
-  const key = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+  const key = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
+    || import.meta.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
   if (!key) {
-    showSetup("Add VITE_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY after connecting Clerk to the Vercel project.");
+    showSetup("Connect Clerk to the Vercel project so its publishable and secret keys are available.");
     return;
   }
 
